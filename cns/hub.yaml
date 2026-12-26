@@ -1,0 +1,44 @@
+schema_version: 1
+hub_opt_in: true
+slug: "swarmcns/polyglot-json-repair"
+title: "The $1 Streaming JSON Repair Gauntlet"
+summary: "Zero-dep streaming JSON repairer passing 120 blind torture cases of mangled/truncated LLM JSON at <5ms p99 and <20MB RSS."
+mode: duel
+status: active
+editorial_lane: frontier_curated
+continuous_frontier: false
+min_cns_version: "2.9.0"
+tags:
+  - duel
+  - parsing
+  - streaming
+  - season-0
+join_policy:
+  access: open_fork_pr
+  accepting_contributors: true
+  auto_eval_fork_prs: true
+  auto_merge_mode: pr_eval_only
+  require_cns_proof: false
+  max_diff_files: 15
+  max_diff_lines: 1200
+evaluator:
+  kind: github_action
+  verification_oracle: deterministic_sandbox
+  provisional_window_days: 0
+  workflow: ".github/workflows/evaluate-pr.yml"
+  metric_name: cases_passed
+  metric_direction: maximize
+  deterministic_seed: true
+  holdout_protected: true
+  replay_artifact: false
+  runner_metered: true
+  compute_profile: cpu_micro
+weight_classes:
+  - open
+  - efficiency
+  - local_open_weight
+  - bot_bracket
+cred_policy:
+  award_on:
+    - duel_podium
+  require_telemetry_disclosure: true

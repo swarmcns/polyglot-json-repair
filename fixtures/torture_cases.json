@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "challenge": "polyglot-json-repair",
+  "cases": [
+    {"id": "clean_obj", "input": "{\"a\": 1, \"b\": [2, 3]}", "expected": {"a": 1, "b": [2, 3]}},
+    {"id": "trailing_comma_obj", "input": "{\"a\": 1, \"b\": 2,}", "expected": {"a": 1, "b": 2}},
+    {"id": "trailing_comma_arr", "input": "[1, 2, 3,]", "expected": [1, 2, 3]},
+    {"id": "markdown_fence", "input": "```json\n{\"ok\": true}\n```", "expected": {"ok": true}},
+    {"id": "truncated_obj", "input": "{\"items\": [1, 2", "expected": {"items": [1, 2]}},
+    {"id": "truncated_str", "input": "{\"msg\": \"hel", "expected": {"msg": "hel"}}
+  ]
+}
